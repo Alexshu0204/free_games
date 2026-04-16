@@ -1,0 +1,237 @@
+// ----------------------------------------------------
+// VARIABLES SCSS (Le gros avantage de SASS !)
+// ----------------------------------------------------
+$primary-color: #3498db;
+$primary-hover: #2980b9;
+$secondary-color: #2c3e50;
+$action-color: #e74c3c;
+$action-hover: #c0392b;
+$bg-light: #f8f9fa;
+$white: #ffffff;
+$grey-border: #dcdde1;
+
+$radius: 4px;
+$radius-large: 8px;
+$shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+// ----------------------------------------------------
+// BASE
+// ----------------------------------------------------
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: $bg-light;
+    color: #333;
+}
+
+// ----------------------------------------------------
+// LAYOUT & NAVBAR
+// ----------------------------------------------------
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: $secondary-color;
+    padding: 1rem 2rem;
+    color: $white;
+
+    .logo a {
+        color: $white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    // Nesting (imbrication SASS)
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        a {
+            color: $grey-border;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $white;
+            }
+        }
+    }
+}
+
+.user-greeting {
+    margin-right: 10px;
+    font-weight: 600;
+    color: #e1b12c;
+}
+
+// ----------------------------------------------------
+// BOUTONS SASS
+// ----------------------------------------------------
+.btn {
+    padding: 8px 12px;
+    border-radius: $radius;
+    text-decoration: none !important;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: bold;
+    border: none;
+
+    &-action {
+        background-color: $action-color;
+        color: $white !important;
+        &:hover { background-color: $action-hover; }
+    }
+
+    &-outline {
+        border: 1px solid $white;
+        background-color: transparent;
+        color: $white;
+        &:hover { 
+            background-color: $white; 
+            color: $secondary-color !important; 
+        }
+    }
+    
+    &-play {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background-color: $primary-color;
+        color: $white;
+        border-radius: $radius;
+        &:hover { background-color: $primary-hover; }
+    }
+}
+
+// ----------------------------------------------------
+// ACCUEIL (Jeux)
+// ----------------------------------------------------
+.home-container {
+    text-align: center;
+
+    .header-banner {
+        margin-bottom: 2rem;
+    }
+
+    .game-menu {
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        .game-card {
+            background-color: $white;
+            padding: 20px;
+            border-radius: $radius-large;
+            width: 30%;
+            box-shadow: $shadow;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            h3 {
+                margin-top: 0;
+                color: $action-color;
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------
+// FORMULAIRES (Login / Register)
+// ----------------------------------------------------
+.users.form.content {
+    max-width: 450px;
+    margin: 3rem auto;
+    background: $white;
+    padding: 2.5rem;
+    border-radius: $radius-large;
+    box-shadow: $shadow;
+
+    legend {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: $secondary-color;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #f1f2f6;
+        padding-bottom: 0.5rem;
+        width: 100%;
+        display: block;
+    }
+
+    fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .input {
+        margin-bottom: 1.5rem;
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid $grey-border;
+            border-radius: $radius;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+
+            &:focus {
+                outline: none;
+                border-color: $primary-color;
+                box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+            }
+        }
+    }
+
+    button[type="submit"] {
+        @extend .btn; // Utilisation merveilleuse de l'héritage SASS !
+        @extend .btn-action;
+        width: 100%;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+    }
+}
+
+// ----------------------------------------------------
+// MESSAGES FLASH CAKEPHP
+// ----------------------------------------------------
+.message {
+    padding: 1rem;
+    border-radius: $radius;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+
+    &.error {
+        background-color: #ff7675;
+        color: $white;
+        border: 1px solid #d63031;
+    }
+
+    &.success {
+        background-color: #55efc4;
+        color: #2d3436;
+        border: 1px solid #00b894;
+    }
+}

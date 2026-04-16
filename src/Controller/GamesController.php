@@ -11,11 +11,38 @@ class GamesController extends AppController
     public function initialize(): void
     {
         parent::initialize();
-        $this->loadComponent('RequestHandler');
+        // CakePHP 5 n'utilise plus RequestHandlerComponent, 
+        // L'API est gérée nativement via viewClasses() et l'Event de rendu.
     }
 
     /**
-     * Liste tous les jeux
+     * Page du jeu complet: MASTERMIND
+     */
+    public function mastermind()
+    {
+        // On n'utilise pas getOption('serialize') ici car c'est une vue HTML pour le navigateur
+        // CakePHP va automatiquement chercher templates/Games/mastermind.php !
+        $this->set('title', 'Mastermind');
+    }
+
+    /**
+     * Page du jeu complet: FILLER
+     */
+    public function filler()
+    {
+        $this->set('title', 'Filler');
+    }
+
+    /**
+     * Page du jeu complet: LABYRINTHE
+     */
+    public function labyrinth()
+    {
+        $this->set('title', 'Labyrinthe');
+    }
+
+    /**
+     * Liste tous les jeux (API)
      */
     public function index()
     {

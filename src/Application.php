@@ -140,25 +140,21 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         $service = new AuthenticationService();
 
         // Par défaut on redirige vers le login quand on n'est pas connecté
+        // Utilisation de \Cake\Routing\Router::url() pour gérer correctement le dossier sous WAMP
         $service->setConfig([
-            'unauthenticatedRedirect' => '/users/login',
+            'unauthenticatedRedirect' => \Cake\Routing\Router::url('/users/login'),
             'queryParam' => 'redirect',
         ]);
 
-        // Load authenticators: on veut vérifier la session ET les requêtes de formulaires.
+        // 2. Définir via quels moyens on vérifie ces informations (Session ou Formulaire)
         $service->loadAuthenticator('Authentication.Session');
         $service->loadAuthenticator('Authentication.Form', [
             'fields' => [
                 'username' => 'username',
                 'password' => 'password',
             ],
-            'loginUrl' => '/users/login',
+            'loginUrl' => null, // Bypass strict URL check
         ]);
-
-        // Note: Dans les nouvelles versions de CakePHP Authentication, 
-        // l'Identifier par défaut (Authentication.Password) est automatiquement 
-        // géré par Form et Session avec les champs username/password.
-        // La méthode loadIdentifier n'existe plus et n'est pas nécessaire ici !
 
         return $service;
     }

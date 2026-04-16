@@ -28,6 +28,19 @@ class UsersController extends AppController
         $this->request->allowMethod(['get', 'post']);
         $result = $this->Authentication->getResult(); // Vérifie si le formulaire pass/user est bon
 
+        if ($this->request->is('post')) {
+            \Cake\Log\Log::debug('Login attempt data: ' . json_encode($this->request->getData()));
+            if ($result) {
+                \Cake\Log\Log::debug('Login result valid: ' . ($result->isValid() ? 'true' : 'false'));
+                if (!$result->isValid()) {
+                    \Cake\Log\Log::debug('Login result errors: ' . json_encode($result->getErrors()));
+                    \Cake\Log\Log::debug('Login result messages: ' . json_encode($result->getMessages()));
+                }
+            } else {
+                \Cake\Log\Log::debug('Login result is null');
+            }
+        }
+
         if ($result && $result->isValid()) {
             return $this->redirect($this->Authentication->getLoginRedirect() ?? '/');
         }

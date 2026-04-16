@@ -4,7 +4,12 @@
 /config/.env
 /logs/*
 /tmp/*
-/vendor/*
+/vendor/
+/node_modules/
+.sass-cache/
+
+# Ignore uncompiled css or maps if you prefer (Optional, but let's just ignore maps)
+/webroot/css/*.css.map*
 
 # OS generated files #
 ######################
@@ -14,7 +19,8 @@
 .Spotlight-V100
 .Trashes
 # Icon must end with two \r
-Icon
+Icon
+
 ehthumbs.db
 Thumbs.db
 .directory
