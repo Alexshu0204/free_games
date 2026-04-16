@@ -6,24 +6,41 @@
 $this->assign('title', 'Jouer au Mastermind');
 ?>
 
-<div class="game-board mastermind">
+<div class="mastermind-container">
     <h2>Le Mastermind 🧠</h2>
-    <p>
-        <strong>Règle :</strong> Vous devez deviner la combinaison de couleurs cachée en le moins de coups possible !
-    </p>
+    
+    <div class="info-panneau">
+        <span>Coups joués : <strong id="score-coups">0</strong></span>
+        <button id="btn-rejouer" class="btn" style="display:none;">Rejouer</button>
+    </div>
 
-    <!-- Pour l'instant, c'est juste de l'affichage HTML/CSS -->
-    <div class="board-ui" style="margin-top:20px; padding:20px; background:white; border-radius:8px; box-shadow:0 4px 6px rgba(0,0,0,0.1);">
-        <p><i>(Ici se trouvera le jeu interactif que l'on va coder bientôt)</i></p>
-        
-        <div style="display:flex; gap:10px; margin-bottom: 20px;">
-            <div style="width:40px; height:40px; border-radius:50%; background: #e74c3c;"></div>
-            <div style="width:40px; height:40px; border-radius:50%; background: #3498db;"></div>
-            <div style="width:40px; height:40px; border-radius:50%; background: #2ecc71;"></div>
-            <div style="width:40px; height:40px; border-radius:50%; background: #f1c40f;"></div>
+    <!-- Historique des tentatives -->
+    <div id="plateau" class="plateau"></div>
+
+    <!-- Ligne active (en cours de sélection) -->
+    <div class="controles" id="zone-controles">
+        <h3>Votre essai (4 couleurs) :</h3>
+        <div class="ligne-essai" id="essai-actuel">
+            <div class="pions-joueur">
+                <div class="pion" data-index="0"></div>
+                <div class="pion" data-index="1"></div>
+                <div class="pion" data-index="2"></div>
+                <div class="pion" data-index="3"></div>
+            </div>
+            <button id="btn-valider" class="btn" disabled>Valider</button>
         </div>
-
-        <!-- Simulation d'un bouton de validation du score -->
-        <button class="btn btn-action" disabled>Valider ma proposition</button>
+        
+        <!-- Palette de couleurs -->
+        <div class="selecteur-couleurs">
+            <button class="bouton-couleur btn-rouge" data-color="rouge"></button>
+            <button class="bouton-couleur btn-bleu" data-color="bleu"></button>
+            <button class="bouton-couleur btn-vert" data-color="vert"></button>
+            <button class="bouton-couleur btn-jaune" data-color="jaune"></button>
+            <button class="bouton-couleur btn-orange" data-color="orange"></button>
+            <button class="bouton-couleur btn-violet" data-color="violet"></button>
+        </div>
     </div>
 </div>
+
+<!-- Inclusion du script JavaScript spécifique à ce jeu -->
+<?= $this->Html->script('mastermind.js', ['block' => true]) ?>
