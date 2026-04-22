@@ -51,6 +51,14 @@ class GameSessionsTable extends Table
             'foreignKey' => 'game_id',
             'joinType' => 'INNER',
         ]);
+
+        $this->hasOne('MastermindSessions', [
+            'foreignKey' => 'session_id',
+        ]);
+
+        $this->hasMany('SessionPlayers', [
+            'foreignKey' => 'session_id',
+        ]);
     }
 
     /**

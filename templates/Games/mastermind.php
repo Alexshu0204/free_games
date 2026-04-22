@@ -10,7 +10,7 @@ $this->assign('title', 'Jouer au Mastermind');
     <h2>Le Mastermind 🧠</h2>
     
     <div class="info-panneau">
-        <span>Coups joués : <strong id="score-coups">0</strong></span>
+        <span>Coups joués : <strong id="score-coups">0 / 10</strong></span>
         <button id="btn-rejouer" class="btn" style="display:none;">Rejouer</button>
     </div>
 
@@ -41,6 +41,12 @@ $this->assign('title', 'Jouer au Mastermind');
         </div>
     </div>
 </div>
+
+<?= $this->Html->scriptBlock(sprintf(
+    'window.saveScoreUrl = %s; window.csrfToken = %s;',
+    json_encode($this->Url->build(['controller' => 'Games', 'action' => 'saveMastermindScore'])),
+    json_encode((string)$this->request->getAttribute('csrfToken'))
+), ['block' => true]) ?>
 
 <!-- Inclusion du script JavaScript spécifique à ce jeu -->
 <?= $this->Html->script('mastermind.js', ['block' => true]) ?>

@@ -54,6 +54,7 @@ return function (RouteBuilder $routes): void {
     $routes->scope('/', function (RouteBuilder $builder): void {
         // Redirige la page d'accueil vers le catalogue de jeux (le menu)
         $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
+        $builder->connect('/games/save-mastermind-score', ['controller' => 'Games', 'action' => 'saveMastermindScore']);
         $builder->connect('/pages/*', 'Pages::display');
         $builder->fallbacks();
     });
